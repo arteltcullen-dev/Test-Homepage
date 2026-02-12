@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gymnasium Musterstadt</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@500;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+
+/* =======================
+   Farbvariablen
+======================= */
+
+:root {
+  --creme: #F5F1E8;
+  --beige: #E8DFD2;
+  --taupe: #B7A89A;
+
+  --bayern-blau: #0C3C78;
+  --eu-blau: #003399;
+  --hellblau: #5C7FB8;
+
+  --gold: #C6A75E;
+  --soft-gold: #E2C98A;
+
+  --text-dark: #333;
+}
+
+/* =======================
+   Global
+======================= */
+
+* { margin:0; padding:0; box-sizing:border-box; }
+
+body {
+  font-family: 'Inter', sans-serif;
+  background: var(--creme);
+  color: var(--text-dark);
+  line-height: 1.7;
+  overflow-x: hidden;
+}
+
+h1, h2, h3 {
+  font-family: 'Merriweather', serif;
+}
+
+section {
+  padding: 140px 8%;
+}
+
+/* =======================
+   Header
+======================= */
+
+header {
+  position: fixed;
+  width: 100%;
+  background: rgba(245,241,232,0.85);
+  backdrop-filter: blur(10px);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 8%;
+  z-index: 1000;
+  transition: 0.3s;
+}
+
+.logo {
+  color: var(--bayern-blau);
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+nav a {
+  margin-left: 30px;
+  text-decoration: none;
+  color: var(--bayern-blau);
+  font-weight: 500;
+  transition: 0.3s;
+}
+
+nav a:hover {
+  color: var(--gold);
+}
+
+/* =======================
+   Hero mit Parallax
+======================= */
+
+.hero {
+  height: 100vh;
+  background: 
+    linear-gradient(rgba(12,60,120,0.6), rgba(12,60,120,0.6)),
+    url("https://images.unsplash.com/photo-1523050854058-8df90110c9f1") center/cover fixed;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  color: white;
+  padding: 0 20px;
+}
+
+.hero h1 {
+  font-size: 3.2rem;
+  max-width: 900px;
+}
+
+.hero p {
+  margin-top: 20px;
+  color: var(--soft-gold);
+  font-size: 1.2rem;
+}
+
+.buttons {
+  margin-top: 40px;
+}
+
+.btn {
+  padding: 14px 28px;
+  border-radius: 6px;
+  text-decoration: none;
+  margin: 10px;
+  display: inline-block;
+  transition: 0.4s;
+}
+
+.btn-primary {
+  background: var(--eu-blau);
+  color: white;
+}
+
+.btn-primary:hover {
+  background: var(--gold);
+  color: var(--bayern-blau);
+  transform: translateY(-3px);
+}
+
+.btn-secondary {
+  border: 2px solid var(--gold);
+  color: white;
+}
+
+.btn-secondary:hover {
+  background: var(--soft-gold);
+  color: var(--bayern-blau);
+  transform: translateY(-3px);
+}
+
+/* =======================
+   Fade-In Animation
+======================= */
+
+.fade {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: all 1s ease;
+}
+
+.fade.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* =======================
+   Werte
+======================= */
+
+.werte {
+  background: var(--beige);
+  text-align: center;
+}
+
+.divider {
+  width: 60px;
+  height: 3px;
+  background: var(--gold);
+  margin: 20px auto 40px;
+}
+
+/* =======================
+   News Cards
+======================= */
+
+.news-container {
+  display: flex;
+  gap: 40px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.card {
+  background: white;
+  padding: 40px;
+  border-radius: 14px;
+  width: 320px;
+  box-shadow: 0 20px 50px rgba(0,0,0,0.05);
+  transition: 0.4s;
+  position: relative;
+  overflow: hidden;
+}
+
+.card::after {
+  content: "";
+  position: absolute;
+  height: 4px;
+  width: 0%;
+  bottom: 0;
+  left: 0;
+  background: var(--gold);
+  transition: 0.4s;
+}
+
+.card:hover::after {
+  width: 100%;
+}
+
+.card:hover {
+  transform: translateY(-10px);
+}
+
+.card h3 {
+  color: var(--eu-blau);
+}
+
+.card span {
+  color: var(--taupe);
+  font-size: 0.9rem;
+}
+
+/* =======================
+   Zitat
+======================= */
+
+.zitat {
+  background: var(--bayern-blau);
+  text-align: center;
+  color: white;
+}
+
+.zitat p {
+  font-size: 1.5rem;
+  max-width: 800px;
+  margin: auto;
+}
+
+.zitat span {
+  display: block;
+  margin-top: 20px;
+  color: var(--soft-gold);
+}
+
+/* =======================
+   Footer
+======================= */
+
+footer {
+  background: var(--eu-blau);
+  color: white;
+  text-align: center;
+  padding: 50px 8%;
+}
+
+/* =======================
+   Responsive
+======================= */
+
+@media(max-width: 900px){
+  .hero h1 { font-size: 2.2rem; }
+  nav { display:none; }
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">Gymnasium Musterstadt</div>
+  <nav>
+    <a href="#">Über uns</a>
+    <a href="#">Profile</a>
+    <a href="#">News</a>
+    <a href="#">Kontakt</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <div>
+    <h1>Willkommen Zuhause – mit Blick nach vorn.</h1>
+    <p>Tradition erleben. Zukunft gestalten. Gemeinschaft spüren.</p>
+    <div class="buttons">
+      <a href="#" class="btn btn-primary">Mehr erfahren</a>
+      <a href="#" class="btn btn-secondary">Anmeldung</a>
+    </div>
+  </div>
+</section>
+
+<section class="werte fade">
+  <h2>Unsere Werte</h2>
+  <div class="divider"></div>
+  <p>Gemeinschaft. Tradition. Zukunft. Wir verbinden bayerische Identität mit europäischem Weitblick.</p>
+</section>
+
+<section class="fade">
+  <h2 style="text-align:center; color: var(--bayern-blau);">Aktuelles</h2>
+  <div class="news-container">
+    <div class="card">
+      <h3>Schulfest 2026</h3>
+      <span>12. Juli 2026</span>
+      <p>Gemeinsam feiern wir Tradition und Vielfalt.</p>
+    </div>
+    <div class="card">
+      <h3>Digitales Klassenzimmer</h3>
+      <span>02. Juni 2026</span>
+      <p>Neue Tablets für unsere MINT-Klassen.</p>
+    </div>
+  </div>
+</section>
+
+<section class="zitat fade">
+  <p>„Hier fühle ich mich gesehen und gefördert.“</p>
+  <span>– Schülerin, 10. Klasse</span>
+</section>
+
+<footer>
+  © 2026 Gymnasium Musterstadt
+</footer>
+
+<script>
+const faders = document.querySelectorAll('.fade');
+const appearOptions = { threshold: 0.2 };
+
+const appearOnScroll = new IntersectionObserver(function(entries, observer){
+  entries.forEach(entry => {
+    if(!entry.isIntersecting) return;
+    entry.target.classList.add('visible');
+    observer.unobserve(entry.target);
+  });
+}, appearOptions);
+
+faders.forEach(fader => {
+  appearOnScroll.observe(fader);
+});
+</script>
+
+</body>
+</html>
